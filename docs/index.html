@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SahayakSight — AI Voice &amp; Vision Copilot for Frontline Workers</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand nav-link" data-page="home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SahayakSight</h1>
+          <p class="subtitle">AI for Every Worker</p>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" id="desktopNav" aria-label="Main navigation">
+        <button class="tab-btn active" data-page="home" type="button">Home</button>
+        <button class="tab-btn" data-page="features" type="button">Features</button>
+        <button class="tab-btn" data-page="copilot" type="button">Live Copilot</button>
+        <button class="tab-btn" data-page="usecases" type="button">Use Cases</button>
+        <button class="tab-btn" data-page="deck" type="button">Pitch Deck</button>
+      </nav>
+
+      <div class="status-pill-group">
+        <span id="modeBadge" class="badge badge-sim">Demo Mode</span>
+        <button id="settingsToggleBtn" class="btn btn-ghost btn-sm" type="button">API Key</button>
+        <button id="mobileMenuBtn" class="hamburger-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer hidden">
+      <button class="mobile-nav-btn active" data-page="home" type="button">Home</button>
+      <button class="mobile-nav-btn" data-page="features" type="button">Features</button>
+      <button class="mobile-nav-btn" data-page="copilot" type="button">Live Copilot</button>
+      <button class="mobile-nav-btn" data-page="usecases" type="button">Use Cases</button>
+      <button class="mobile-nav-btn" data-page="deck" type="button">Pitch Deck</button>
+    </div>
+  </header>
+
+  <section id="settingsDrawer" class="settings-drawer hidden" aria-label="Gemini API Settings">
+    <div class="settings-inner">
+      <div>
+        <strong>Connect Live Gemini API (Optional)</strong>
+        <p class="muted">Works immediately in Offline Demo Mode, or paste a Gemini API key for live <code>gemini-helium</code> multimodal analysis.</p>
+      </div>
+      <div class="settings-controls">
+        <input id="apiKeyInput" type="password" placeholder="Optional: AIza... Gemini API Key" autocomplete="off" />
+        <button id="saveKeyBtn" class="btn btn-primary btn-sm" type="button">Apply Key</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 1: HOME -->
+  <main id="page-home" class="page-view active">
+    <section class="site-hero">
+      <div class="site-container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">EY Techathon 7.0 &middot; AI for a Billion Voices</span>
+          <h2>Speak in Hinglish. Scan the Site. Finish Audits in 15 Seconds.</h2>
+          <p class="hero-lead">
+            A mobile-ready Voice + Vision Copilot built for India's electricians, factory safety inspectors, and ASHA health workers—hands-free, noise-aware, and built for real job sites.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg go-page" data-page="copilot" type="button">Launch Live Copilot</button>
+            <button class="btn btn-outline btn-lg go-page" data-page="features" type="button">Explore Features</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>15 sec</strong><span>Per safety audit</span></div>
+            <div><strong>Hinglish + Hindi</strong><span>Code-mixed speech</span></div>
+            <div><strong>Phone Ready</strong><span>No app install needed</span></div>
+          </div>
+        </div>
+
+        <!-- Rich Custom SVG Graphic -->
+        <div class="hero-graphic" aria-label="SahayakSight smartphone inspection graphic">
+          <svg viewBox="0 0 460 390" class="hero-svg" role="img" aria-label="Phone scanning electrical panel with voice waveform and checklist">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#1e3a8a"/>
+              </linearGradient>
+              <linearGradient id="scanGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Backdrop card -->
+            <rect x="20" y="18" width="420" height="354" rx="26" fill="url(#bgGrad)"/>
+            <circle cx="385" cy="70" r="65" fill="#3b82f6" opacity="0.18"/>
+            <circle cx="70" cy="315" r="55" fill="#06b6d4" opacity="0.16"/>
+
+            <!-- Phone Frame -->
+            <rect x="135" y="34" width="190" height="320" rx="24" fill="#0b1220" stroke="#334155" stroke-width="3"/>
+            <rect x="195" y="44" width="70" height="7" rx="3.5" fill="#1e293b"/>
+
+            <!-- Camera Viewfinder inside Phone -->
+            <rect x="150" y="64" width="160" height="140" rx="12" fill="#17253a"/>
+            <!-- Electrical Panel Graphic -->
+            <rect x="172" y="80" width="116" height="92" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
+            <rect x="184" y="94" width="22" height="36" rx="3" fill="#e2e8f0"/>
+            <rect x="188" y="106" width="14" height="8" rx="1" fill="#2563eb"/>
+            <rect x="218" y="94" width="22" height="36" rx="3" fill="#e2e8f0"/>
+            <rect x="222" y="106" width="14" height="8" rx="1" fill="#2563eb"/>
+            <rect x="252" y="94" width="22" height="36" rx="3" fill="#e2e8f0"/>
+            <rect x="256" y="106" width="14" height="8" rx="1" fill="#ef4444"/>
+            <!-- Bounding boxes -->
+            <rect x="180" y="90" width="64" height="44" rx="4" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="4 2"/>
+            <rect x="248" y="90" width="30" height="44" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <!-- Earthing wire fault -->
+            <path d="M192 146 Q230 166 266 152" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="266" cy="152" r="7" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+            <!-- Scanner beam -->
+            <rect x="152" y="122" width="156" height="24" fill="url(#scanGlow)"/>
+            <line x1="152" y1="122" x2="308" y2="122" stroke="#38bdf8" stroke-width="2"/>
+
+            <!-- Hinglish Voice Bar inside Phone -->
+            <rect x="150" y="214" width="160" height="46" rx="10" fill="#1e293b"/>
+            <circle cx="168" cy="237" r="10" fill="#ef4444"/>
+            <rect x="165" y="231" width="6" height="12" rx="3" fill="#fff"/>
+            <text x="186" y="233" fill="#e2e8f0" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">"Earthing &amp; MCB</text>
+            <text x="186" y="246" fill="#93c5fd" font-size="9.5" font-family="Segoe UI, sans-serif">check kar do..."</text>
+
+            <!-- Live Checklist Output inside Phone -->
+            <rect x="150" y="268" width="160" height="68" rx="10" fill="#0f1e36" stroke="#1d4ed8" stroke-width="1"/>
+            <rect x="158" y="276" width="44" height="15" rx="5" fill="#065f46"/>
+            <text x="164" y="287" fill="#6ee7b7" font-size="8.5" font-weight="700" font-family="Segoe UI, sans-serif">MCB OK</text>
+            <rect x="207" y="276" width="52" height="15" rx="5" fill="#7f1d1d"/>
+            <text x="213" y="287" fill="#fca5a5" font-size="8.5" font-weight="700" font-family="Segoe UI, sans-serif">EARTH FAIL</text>
+            <text x="158" y="308" fill="#e2e8f0" font-size="8.8" font-family="Segoe UI, sans-serif">Main switch OFF karein,</text>
+            <text x="158" y="322" fill="#94a3b8" font-size="8.8" font-family="Segoe UI, sans-serif">phir earthing tight karein.</text>
+
+            <!-- Floating Badges -->
+            <g transform="translate(36, 76)">
+              <rect width="112" height="44" rx="12" fill="#ffffff" opacity="0.96"/>
+              <text x="12" y="19" fill="#0f172a" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif">Hinglish Voice</text>
+              <text x="12" y="33" fill="#2563eb" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif">Noise Guard Active</text>
+            </g>
+
+            <g transform="translate(310, 232)">
+              <rect width="118" height="48" rx="12" fill="#ffffff" opacity="0.96"/>
+              <text x="12" y="20" fill="#0f172a" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif">Instant Report</text>
+              <text x="12" y="35" fill="#059669" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif">PDF / JSON Ready</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section alt-bg">
+      <div class="site-container">
+        <div class="section-head">
+          <span class="eyebrow">Why SahayakSight</span>
+          <h3>Designed for Hands-Free Work in Real Indian Conditions</h3>
+        </div>
+        <div class="feature-cards">
+          <article class="feature-card">
+            <div class="icon-badge blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </div>
+            <h4>Understands Hinglish &amp; Accents</h4>
+            <p>Workers speak naturally—mixing Hindi and technical words like <em>earthing, MCB, PPE, expiry</em>—without typing a single line.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-badge amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h4>Vision + Honest Guardrails</h4>
+            <p>Inspects live camera photos and marks blurry or hidden items as <strong>CHECK</strong> rather than falsely passing unsafe equipment.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-badge green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <h4>Automated Audit Reports</h4>
+            <p>Speaks instructions back aloud (TTS) and instantly builds a structured PASS/FAIL checklist for supervisors.</p>
+          </article>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h4>Ready to see the working AI Copilot in action?</h4>
+            <p class="muted">Test with your phone camera, mic, or built-in sample site photos right now.</p>
+          </div>
+          <button class="btn btn-primary btn-lg go-page" data-page="copilot" type="button">Open Live Copilot &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 2: FEATURES -->
+  <main id="page-features" class="page-view hidden">
+    <section class="site-section">
+      <div class="site-container">
+        <div class="section-head">
+          <span class="eyebrow">Platform Capabilities</span>
+          <h2>Built-In Features &amp; Automated Workflows</h2>
+          <p class="muted">Every stage from noisy audio capture to supervisor sign-off is engineered for frontline reliability.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">FEATURE 01</span>
+            <h4>Live Hinglish Speech Recognition</h4>
+            <p>Supports Indian English (<code>en-IN</code>) and Hindi (<code>hi-IN</code>) right inside Chrome/Edge mobile browsers with one tap.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">FEATURE 02</span>
+            <h4>Camera &amp; Photo Defect Audit</h4>
+            <p>Captures rear-camera job-site frames or uploaded photos and pairs them with multimodal Gemini reasoning (<code>gemini-helium</code>).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">FEATURE 03</span>
+            <h4>Noisy Audio Confidence Gate</h4>
+            <p>If background factory noise clips the command, SahayakSight asks one short clarifying question in Hinglish instead of guessing.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">FEATURE 04</span>
+            <h4>Hands-Free Spoken Feedback</h4>
+            <p>Reads actionable safety instructions aloud in Hindi/Hinglish so electricians and technicians keep gloves on and eyes on the job.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">FEATURE 05</span>
+            <h4>Structured PASS / FAIL / CHECK Table</h4>
+            <p>Turns unstructured speech + photo into standardized compliance rows with exact next actions for each item.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">FEATURE 06</span>
+            <h4>Print PDF &amp; JSON Export</h4>
+            <p>Generates clean supervisor-ready printable audit sheets and structured JSON logs for shift handovers.</p>
+          </div>
+        </div>
+
+        <div class="arch-panel">
+          <h3>System Workflow Diagram</h3>
+          <div class="arch-flow">
+            <div class="arch-node">
+              <strong>1. Field Input</strong>
+              <span>Hinglish Speech + Camera Frame</span>
+            </div>
+            <div class="arch-arrow">&rarr;</div>
+            <div class="arch-node">
+              <strong>2. Gemini Multimodal</strong>
+              <span><code>gemini-helium</code> SOP Check</span>
+            </div>
+            <div class="arch-arrow">&rarr;</div>
+            <div class="arch-node">
+              <strong>3. Safety Guardrail</strong>
+              <span>Ask if noisy / mark blurry <code>CHECK</code></span>
+            </div>
+            <div class="arch-arrow">&rarr;</div>
+            <div class="arch-node">
+              <strong>4. Spoken + Audit Out</strong>
+              <span>Voice Reply + Printable Report</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 3: LIVE COPILOT -->
+  <main id="page-copilot" class="page-view hidden">
+    <section class="site-section alt-bg">
+      <div class="site-container">
+        <div class="demo-header">
+          <div>
+            <span class="eyebrow">Live Working Prototype</span>
+            <h2>SahayakSight Inspection Copilot</h2>
+          </div>
+          <div class="domain-pills" role="group" aria-label="Worker domain">
+            <button class="domain-btn active" data-domain="electrical" type="button">Electrical Audit</button>
+            <button class="domain-btn" data-domain="safety" type="button">PPE &amp; Fire Safety</button>
+            <button class="domain-btn" data-domain="health" type="button">ASHA Health Kit</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="card capture-card">
+            <div class="card-header">
+              <h4>1. Job-Site Photo / Camera</h4>
+              <div class="inline-actions">
+                <button id="startCamBtn" class="btn btn-secondary btn-sm" type="button">Open Camera</button>
+                <button id="snapCamBtn" class="btn btn-primary btn-sm hidden" type="button">Capture Frame</button>
+                <label class="btn btn-secondary btn-sm upload-label">
+                  Upload Photo
+                  <input id="fileInput" type="file" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+
+            <div class="media-stage" id="mediaStage">
+              <video id="cameraVideo" class="hidden" autoplay playsinline muted></video>
+              <img id="previewImage" alt="Inspection preview" class="hidden" />
+              <div id="mediaPlaceholder" class="media-placeholder">
+                <p>No site photo loaded yet.</p>
+                <p class="muted">Use camera, upload a photo, or tap a sample scenario below.</p>
+              </div>
+            </div>
+
+            <div class="sample-row">
+              <span class="muted small">Sample Photos:</span>
+              <button class="btn btn-ghost btn-xs sample-btn" data-sample="electrical" type="button">Electrical Panel</button>
+              <button class="btn btn-ghost btn-xs sample-btn" data-sample="safety" type="button">PPE &amp; Extinguisher</button>
+              <button class="btn btn-ghost btn-xs sample-btn" data-sample="health" type="button">ASHA Medical Kit</button>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="card-header">
+              <h4>2. Hinglish Voice Command</h4>
+              <div class="inline-actions">
+                <select id="langSelect" aria-label="Speech recognition language">
+                  <option value="en-IN" selected>Hinglish (en-IN)</option>
+                  <option value="hi-IN">Hindi (hi-IN)</option>
+                </select>
+                <button id="micBtn" class="btn btn-mic" type="button">Start Mic</button>
+              </div>
+            </div>
+
+            <textarea id="transcriptInput" rows="3" placeholder="Speak with Start Mic or tap a Hinglish preset below..."></textarea>
+
+            <div class="preset-row">
+              <button class="preset-chip" data-domain="electrical" data-text="Bhaiya yeh electrical distribution box check karo, earthing aur MCB labels sahi hain kya?" type="button">
+                "Distribution box check karo..."
+              </button>
+              <button class="preset-chip" data-domain="safety" data-text="Site pe helmet, safety vest aur fire extinguisher FE-04 ka status verify kar do." type="button">
+                "Helmet &amp; extinguisher check..."
+              </button>
+              <button class="preset-chip" data-domain="health" data-text="Asha worker kit mein BP monitor, ORS aur dawai ki expiry check kar do." type="button">
+                "ASHA kit &amp; medicine check..."
+              </button>
+              <button class="preset-chip preset-warn" data-domain="electrical" data-text="hello check" type="button">
+                Test Noisy Fallback
+              </button>
+            </div>
+
+            <div class="run-bar">
+              <label class="checkbox-label">
+                <input id="autoSpeakCheck" type="checkbox" checked />
+                Speak reply aloud (TTS)
+              </label>
+              <button id="inspectBtn" class="btn btn-primary btn-lg full-mobile" type="button">Run Inspection Copilot</button>
+            </div>
+          </section>
+
+          <section class="card result-card">
+            <div class="card-header">
+              <h4>3. Inspection Verdict &amp; Report</h4>
+              <div class="inline-actions">
+                <button id="speakAgainBtn" class="btn btn-secondary btn-sm" type="button" disabled>Replay Voice</button>
+                <button id="downloadJsonBtn" class="btn btn-secondary btn-sm" type="button" disabled>Export JSON</button>
+                <button id="printReportBtn" class="btn btn-secondary btn-sm" type="button" disabled>Print</button>
+              </div>
+            </div>
+
+            <div id="resultEmpty" class="result-empty">
+              <p><strong>Ready for field inspection.</strong></p>
+              <p class="muted">Tap <strong>Run Inspection Copilot</strong> to generate the Hinglish voice guidance, safety checklist, and audit summary.</p>
+            </div>
+
+            <div id="resultContent" class="hidden">
+              <div class="verdict-banner" id="verdictBanner">
+                <div>
+                  <span id="verdictBadge" class="verdict-pill">ACTION REQUIRED</span>
+                  <h4 id="scenarioTitle">Electrical Audit</h4>
+                </div>
+                <div class="meta-right">
+                  <div>Confidence: <strong id="confidenceVal">93%</strong></div>
+                  <div class="muted small" id="modelUsedVal">demo-offline-simulator</div>
+                </div>
+              </div>
+
+              <div class="spoken-box">
+                <div class="spoken-label">Spoken Hinglish Guidance</div>
+                <p id="spokenReplyText"></p>
+              </div>
+
+              <div id="observationsBlock" class="section-block">
+                <h4>Visual Observations</h4>
+                <ul id="observationsList" class="obs-list"></ul>
+              </div>
+
+              <div id="checklistBlock" class="section-block">
+                <h4>Automated Checklist Verification</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Item</th>
+                        <th>Status</th>
+                        <th>Finding</th>
+                        <th>Action Required</th>
+                      </tr>
+                    </thead>
+                    <tbody id="checklistBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="summary-box">
+                <strong>Supervisor Audit Summary:</strong>
+                <p id="reportSummaryText"></p>
+              </div>
+            </div>
+
+            <div id="historySection" class="history-section hidden">
+              <h4>Recent Shift Logs</h4>
+              <ul id="historyList" class="history-list"></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 4: USE CASES -->
+  <main id="page-usecases" class="page-view hidden">
+    <section class="site-section">
+      <div class="site-container">
+        <div class="section-head">
+          <span class="eyebrow">Real-World Impact</span>
+          <h2>Three Frontline Industries, One Copilot</h2>
+        </div>
+        <div class="usecase-grid">
+          <article class="card usecase-card">
+            <span class="status-tag status-FAIL">High-Risk Field Work</span>
+            <h3>Electrical &amp; Utility Maintenance</h3>
+            <p class="muted">Technicians inspect live distribution boards hands-free. SahayakSight checks isolator state, warning decals, loose earth terminations, and missing circuit labels before power-on.</p>
+            <button class="btn btn-secondary btn-sm try-scenario" data-domain="electrical" type="button">Try Electrical Scenario &rarr;</button>
+          </article>
+          <article class="card usecase-card">
+            <span class="status-tag status-CHECK">Compliance Critical</span>
+            <h3>Construction &amp; Factory Safety</h3>
+            <p class="muted">Safety officers snap quick site frames while speaking in Hinglish to audit helmets, reflective vests, and fire extinguisher gauges/inspection tags.</p>
+            <button class="btn btn-secondary btn-sm try-scenario" data-domain="safety" type="button">Try Safety Scenario &rarr;</button>
+          </article>
+          <article class="card usecase-card">
+            <span class="status-tag status-PASS">Rural Healthcare</span>
+            <h3>ASHA &amp; Community Health Kits</h3>
+            <p class="muted">Frontline health workers verify BP monitors, ORS packets, and medicine strip expiry dates before village visits—flagging blurry labels for re-capture.</p>
+            <button class="btn btn-secondary btn-sm try-scenario" data-domain="health" type="button">Try ASHA Kit Scenario &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 5: VISUAL PITCH DECK -->
+  <main id="page-deck" class="page-view hidden">
+    <section class="site-section alt-bg">
+      <div class="site-container">
+        <div class="demo-header">
+          <div>
+            <span class="eyebrow">EY Techathon 7.0 Submission</span>
+            <h2>Round 1 Idea Deck</h2>
+          </div>
+          <button id="copyDeckBtn" class="btn btn-primary btn-sm" type="button">Copy All Slide Text</button>
+        </div>
+        <div id="deckSlidesGrid" class="slides-grid">
+          <div class="card">Loading visual slides...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container footer-inner">
+      <div><strong>SahayakSight</strong> &middot; EY Techathon 7.0 (<em>AI for Every Worker</em>)</div>
+      <div class="muted small">Mobile-Responsive Multimodal Voice &amp; Vision Copilot</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-bar" aria-label="Mobile quick navigation">
+    <button class="bottom-nav-btn active" data-page="home" type="button">
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="features" type="button">
+      <span>Features</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="copilot" type="button">
+      <span>Copilot</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="usecases" type="button">
+      <span>Cases</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="deck" type="button">
+      <span>Deck</span>
+    </button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
