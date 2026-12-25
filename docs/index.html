@@ -7,6 +7,78 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- AUTH / LOGIN GATE -->
+  <section id="authOverlay" class="auth-page" aria-label="Sign in to SahayakSight">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SahayakSight</h1>
+          <p class="subtitle">AI for Every Worker &middot; EY Techathon 7.0</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="authTabLogin" class="auth-tab active" type="button">Log In</button>
+        <button id="authTabSignup" class="auth-tab" type="button">Sign Up</button>
+      </div>
+
+      <p id="authError" class="auth-error hidden" role="alert"></p>
+
+      <form id="loginForm" class="auth-form">
+        <label>
+          <span>Email Address</span>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="loginPassword" type="password" placeholder="Enter password" required autocomplete="current-password" />
+        </label>
+        <button class="btn btn-primary btn-lg full-width" type="submit">Log In to SahayakSight</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <label>
+          <span>Full Name</span>
+          <input id="signupName" type="text" placeholder="Himanshu Bhatti" required autocomplete="name" />
+        </label>
+        <label>
+          <span>Your Role</span>
+          <select id="signupRole">
+            <option value="Electrician / Utility Tech">Electrician / Utility Tech</option>
+            <option value="Safety Inspector">Safety Inspector</option>
+            <option value="ASHA / Health Worker">ASHA / Health Worker</option>
+            <option value="Student / Hackathon Judge">Student / Hackathon Judge</option>
+          </select>
+        </label>
+        <label>
+          <span>Email Address</span>
+          <input id="signupEmail" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="signupPassword" type="password" placeholder="Minimum 6 characters" minlength="6" required autocomplete="new-password" />
+        </label>
+        <button class="btn btn-primary btn-lg full-width" type="submit">Create Account</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <button id="guestAccessBtn" class="btn btn-outline full-width" type="button">
+        Continue as Guest / Judge
+      </button>
+
+      <p class="auth-note">Demo authentication stored locally in your browser.</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="hidden">
   <header class="topbar">
     <div class="nav-inner">
       <a href="#home" class="brand nav-link" data-page="home">
@@ -33,7 +105,9 @@
 
       <div class="status-pill-group">
         <span id="modeBadge" class="badge badge-sim">Demo Mode</span>
+        <span id="userChip" class="user-chip hidden"></span>
         <button id="settingsToggleBtn" class="btn btn-ghost btn-sm" type="button">API Key</button>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Log Out</button>
         <button id="mobileMenuBtn" class="hamburger-btn" type="button" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -46,6 +120,7 @@
       <button class="mobile-nav-btn" data-page="copilot" type="button">Live Copilot</button>
       <button class="mobile-nav-btn" data-page="usecases" type="button">Use Cases</button>
       <button class="mobile-nav-btn" data-page="deck" type="button">Pitch Deck</button>
+      <button id="mobileLogoutBtn" class="mobile-nav-btn logout-item" type="button">Log Out</button>
     </div>
   </header>
 
@@ -501,6 +576,7 @@
       <span>Deck</span>
     </button>
   </nav>
+  </div>
 
   <script src="./app.js"></script>
 </body>

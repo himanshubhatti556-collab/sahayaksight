@@ -58,7 +58,75 @@ const els = {
   historyList: document.getElementById("historyList"),
   deckSlidesGrid: document.getElementById("deckSlidesGrid"),
   copyDeckBtn: document.getElementById("copyDeckBtn"),
+  authOverlay: document.getElementById("authOverlay"),
+  appShell: document.getElementById("appShell"),
+  authTabLogin: document.getElementById("authTabLogin"),
+  authTabSignup: document.getElementById("authTabSignup"),
+  loginForm: document.getElementById("loginForm"),
+  signupForm: document.getElementById("signupForm"),
+  authError: document.getElementById("authError"),
+  loginEmail: document.getElementById("loginEmail"),
+  loginPassword: document.getElementById("loginPassword"),
+  signupName: document.getElementById("signupName"),
+  signupRole: document.getElementById("signupRole"),
+  signupEmail: document.getElementById("signupEmail"),
+  signupPassword: document.getElementById("signupPassword"),
+  guestAccessBtn: document.getElementById("guestAccessBtn"),
+  userChip: document.getElementById("userChip"),
+  logoutBtn: document.getElementById("logoutBtn"),
+  mobileLogoutBtn: document.getElementById("mobileLogoutBtn"),
 };
+
+const USERS_KEY = "sahayaksight_users_v1";
+const SESSION_KEY = "sahayaksight_session_v1";
+
+function loadUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+function showAuthError(msg) {
+  if (!msg) {
+    els.authError.classList.add("hidden");
+    els.authError.textContent = "";
+    return;
+  }
+  els.authError.textContent = msg;
+  els.authError.classList.remove("hidden");
+}
+
+function setAuthMode(mode) {
+  const isLogin = mode === "login";
+  els.authTabLogin.classList.toggle("active", isLogin);
+  els.authTabSignup.classList.toggle("active", !isLogin);
+  els.loginForm.classList.toggle("hidden", !isLogin);
+  els.signupForm.classList.toggle("hidden", isLogin);
+  showAuthError("");
+}
+
+function applySession(user) {
+  if (user) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+    els.authOverlay.classList.add("hidden");
+    els.appShell.classList.remove("hidden");
+    els.userChip.textContent = user.name;
+    els.userChip.classList.remove("hidden");
+    navigateTo("home");
+  } else {
+    localStorage.removeItem(SESSION_KEY);
+    els.authOverlay.classList.remove("hidden");
+    els.appShell.classList.add("hidden");
+    els.userChip.classList.add("hidden");
+    setAuthMode("login");
+  }
+}
 
 function navigateTo(pageName) {
   state.page = pageName;
@@ -546,6 +614,13 @@ async function runInspection() {
 
 async function init() {
   try {
+    const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    applySession(saved);
+  } catch {
+    applySession(null);
+  }
+
+  try {
     const res = await fetch("/api/health");
     const health = await res.json();
     if (health.gemini_configured) {
@@ -675,6 +750,49 @@ els.copyDeckBtn.addEventListener("click", async () => {
   await navigator.clipboard.writeText(state.deckMarkdown);
   els.copyDeckBtn.textContent = "Copied!";
   setTimeout(() => (els.copyDeckBtn.textContent = "Copy All Slide Text"), 1500);
+});
+
+// Auth bindings
+els.authTabLogin.addEventListener("click", () => setAuthMode("login"));
+els.authTabSignup.addEventListener("click", () => setAuthMode("signup"));
+
+els.loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = els.loginEmail.value.trim().toLowerCase();
+  const password = els.loginPassword.value;
+  const users = loadUsers();
+  const match = users.find((u) => u.email === email && u.password === password);
+  if (!match) {
+    showAuthError("Account not found or wrong password. Try Sign Up or Continue as Guest.");
+    return;
+  }
+  showAuthError("");
+  applySession({ name: match.name, email: match.email, role: match.role });
+});
+
+els.signupForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = els.signupName.value.trim();
+  const role = els.signupRole.value;
+  const email = els.signupEmail.value.trim().toLowerCase();
+  const password = els.signupPassword.value;
+  const users = loadUsers();
+  if (users.some((u) => u.email === email)) {
+    showAuthError("An account with this email already exists. Please Log In.");
+    return;
+  }
+  users.push({ name, role, email, password });
+  saveUsers(users);
+  showAuthError("");
+  applySession({ name, email, role });
+});
+
+els.guestAccessBtn.addEventListener("click", () => {
+  applySession({ name: "Guest / Judge", email: "guest@sahayaksight.local", role: "Judge" });
+});
+
+[els.logoutBtn, els.mobileLogoutBtn].forEach((btn) => {
+  if (btn) btn.addEventListener("click", () => applySession(null));
 });
 
 init();
